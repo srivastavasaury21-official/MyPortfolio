@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#38bdf8',
+                            textMuted: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    </style>
+</head>
+<body class="bg-brand-bg text-slate-100 font-sans antialiased">
+
+    <div id="app" v-cloak>
+        <header class="fixed top-0 w-full bg-brand-bg/90 backdrop-blur-md z-50 border-b border-slate-800">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="text-xl font-bold tracking-wider">{{ portfolio.firstName }}<span class="text-brand-accent">.</span></div>
+                <nav>
+                    <ul class="flex space-x-6 text-sm font-medium text-brand-textMuted">
+                        <li><a href="#about" class="hover:text-brand-accent transition">About</a></li>
+                        <li><a href="#skills" class="hover:text-brand-accent transition">Skills</a></li>
+                        <li><a href="#projects" class="hover:text-brand-accent transition">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-brand-accent transition">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="min-h-screen flex items-center max-w-6xl mx-auto px-6 pt-20">
+            <div class="max-w-3xl">
+                <h3 class="text-brand-accent font-semibold tracking-wide mb-3 text-lg">{{ portfolio.heroSubtitle }}</h3>
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight" v-html="portfolio.heroTitle"></h1>
+                <p class="text-lg text-brand-textMuted mb-8 leading-relaxed">{{ portfolio.bioSummary }}</p>
+                
+                <div class="flex space-x-5 mb-8">
+                    <a :href="portfolio.socials.github" target="_blank" class="text-2xl text-brand-textMuted hover:text-brand-accent transition"><i class="fab fa-github"></i></a>
+                    <a :href="portfolio.socials.linkedin" target="_blank" class="text-2xl text-brand-textMuted hover:text-brand-accent transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+                
+                <a href="#projects" class="inline-block bg-brand-accent text-slate-900 font-bold px-6 py-3 rounded shadow hover:bg-sky-400 transform hover:-translate-y-0.5 transition duration-200"> My Works</a>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 bg-brand-card/50 border-y border-slate-800">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4 inline-block border-b-4 border-brand-accent pb-2">About Me</h2>
+                <div class="text-brand-textMuted text-lg space-y-6 mt-8 text-left max-w-2xl mx-auto">
+                    <p v-for="paragraph in portfolio.aboutParagraphs" :key="paragraph">{{ paragraph }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-24 max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Technical Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div v-for="skillGroup in portfolio.skills" :key="skillGroup.category" class="bg-brand-card p-8 rounded-lg border border-slate-800 hover:border-slate-700 transition">
+                    <div class="text-4xl text-brand-accent mb-4"><i :class="skillGroup.icon"></i></div>
+                    <h3 class="text-xl font-bold mb-3">{{ skillGroup.category }}</h3>
+                    <p class="text-brand-textMuted text-sm leading-relaxed">{{ skillGroup.items.join(', ') }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 bg-brand-card/30 border-t border-slate-800">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-3xl font-bold mb-12 text-center"> Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div v-for="project in portfolio.projects" :key="project.title" class="bg-brand-card rounded-lg border border-slate-800 p-6 flex flex-col justify-between hover:border-brand-accent/50 transition duration-300">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 text-slate-100">{{ project.title }}</h3>
+                            <p class="text-brand-textMuted text-sm mb-6 leading-relaxed">{{ project.description }}</p>
+                            <a href="https://wanderlust-project-3uu3.onrender.com/" style="text-decoration: underline;">Check Here </a>
+                            <br>
+                            <br> 
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span v-for="tag in project.tags" :key="tag" class="bg-slate-800 text-brand-accent text-xs px-2.5 py-1 rounded font-medium border border-slate-700">{{ tag }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
+            <p class="text-brand-textMuted mb-10">Lets Connect Collaborate and Work Together.</p>
+            
+            <form :action="'https://formspree.io/f/' + portfolio.formspreeId" method="POST" class="max-w-xl mx-auto flex flex-col gap-4 text-left">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" name="name" placeholder="Your Name" required class="w-full p-3 bg-brand-bg border border-slate-700 rounded focus:border-brand-accent outline-none text-slate-100">
+                    <input type="email" name="email" placeholder="Your Email" required class="w-full p-3 bg-brand-bg border border-slate-700 rounded focus:border-brand-accent outline-none text-slate-100">
+                </div>
+                <input type="text" name="subject" placeholder="Subject" required class="w-full p-3 bg-brand-bg border border-slate-700 rounded focus:border-brand-accent outline-none text-slate-100">
+                <textarea name="message" rows="5" placeholder="Your Message" required class="w-full p-3 bg-brand-bg border border-slate-700 rounded focus:border-brand-accent outline-none text-slate-100"></textarea>
+                <button type="submit" class="w-full bg-brand-accent text-slate-900 font-bold p-3 rounded hover:bg-sky-400 transition cursor-pointer">Send Message</button>
+            </form>
+        </section>
+
+        <footer class="py-8 text-center text-sm text-brand-textMuted border-t border-slate-800 bg-brand-bg">
+            <p>&copy; 2026 {{ portfolio.firstName }} {{ portfolio.lastName }}. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    portfolio: {
+                        // 1. YOUR BASIC INFO
+                        firstName: "Portfolio",
+                        lastName: "Dev",
+                        heroSubtitle: "Hii ! I am Saurya srivastava a",
+                        heroTitle: "MERN-Stack Developer <br>& Mechanical Engineer",
+                        bioSummary: "I am 3rd Year Mechanical Engineering Undergraduate pursuing B-TECH degree from KAMLA NEHRU INSTIUTE OF TECHNOLOGY i am focused towords the software Technology and that maked me to pursue my interest leaving my core Engineering. ",
+                        
+                        // 2. FORM CONFIGURATION (Go to formspree.io to get a free token so emails actually send to your inbox)
+                        formspreeId: "xkolapzz",
+
+                        // 3. SOCIAL LINKS
+                        socials: {
+                            github: "https://github.com",
+                            linkedin: "https://linkedin.com",
+                           
+                        },
+
+                        // 4. ABOUT PARAGRAPHS
+                        aboutParagraphs: [
+                            "I balance two worlds: crafting scalable codebases and diving into complex mechanical systems. My computational focus ranges from managing backend server routing to testing algorithms and analyzing structural foundations.",
+                            "With deep roots in manufacturing methodology, logic parameters, and web platforms, I look forward to creating integrated software that challenges standard operational barriers."
+                        ],
+
+                        // 5. SKILLS MATRIX (FontAwesome classes used for icons)
+                        skills: [
+                            {
+                                category: "Front-End Development",
+                                 icon: "fab fa-node-js",
+                                items: ["HTML ", "CSS ", "JAVA SCRIPT ", "React JS ", "Tailwind CSS "]
+                            },
+                            {
+                                category: "Backend-Development",
+                                icon: "fab fa-node-js",
+                                items: [" Node.js ", "ExpressJS ", "EJS ", "REST APIs ", "SQL ","mongoDB" ]
+                            },
+                            {
+                                category: "Tools Technologies & Frameworks",
+                                icon: "fas fa-cogs",
+                                items: ["Bootstrap ", "VS Code ", "git & gitHub ",]
+                            }
+                        ],
+
+                        // 6. PROJECTS LIST
+                        projects: [
+                            {
+                                title: "wanderlust",
+                                description: "Wanderlust is a full-stack web application designed for travel enthusiasts to discover, list, and book unique accommodations around the globe. Inspired by modern lodging platforms, it connects hosts offering incredible spaces with travelers looking for their next adventure. Built using the robust MVC (Model-View-Controller) architecture, the platform ensures a seamless user experience, secure authentication, and dynamic data handling.",
+                                tags: ["HTML","CSS " ,"JAVA SCRIPT ","Node.js", "ExpressJS", "EJS ", "mongDB"]
+                                
+                            },
+                          
+                        ]
+                    }
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+</html>
